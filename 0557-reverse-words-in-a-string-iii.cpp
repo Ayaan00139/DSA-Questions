@@ -13,10 +13,6 @@ Output: "rM gniD"
 
 """
 
-
-
-
-
 class Solution {
 public:
     string reverseWords(string s) {

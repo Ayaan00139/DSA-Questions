@@ -19,3 +19,26 @@ Explanation: All elements of the array have a frequency of 1 which is the maximu
 So the number of elements in the array with maximum frequency is 5.
 
 """
+
+class Solution {
+public:
+    int maxFrequencyElements(vector<int>& nums) {
+        map<int, int> mp;
+        for (int i=0; i<nums.size(); i++){
+            mp[nums[i]]++;
+        }
+
+        int max=0;
+        for (auto obj:mp){
+            if (max<obj.second)
+                max=obj.second;
+        }
+        int count=0;
+        for(auto obj:mp){
+            if (obj.second==max)
+                count++;
+        }
+
+        return max*count;
+    }
+};

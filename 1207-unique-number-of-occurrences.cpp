@@ -21,19 +21,33 @@ Output: true
 class Solution {
 public:
     bool uniqueOccurrences(vector<int>& arr) {
-        bool flag=true;
         unordered_map<int, int> mp;
+        unordered_set<int> st;
         for(int i=0; i<arr.size(); i++){
             mp[arr[i]]++;
         }
 
         for(auto i:mp){
-            for(auto j:mp){
-                if (i.second==j.second && i.first!=j.first){
-                    flag=false;
-                }
-            }
+           st.insert(i.second);
         }
-        return flag;
+        if(st.size()==mp.size())
+            return true;
+        return false;
+
+
+        // bool flag=true;
+        // unordered_map<int, int> mp;
+        // for(int i=0; i<arr.size(); i++){
+        //     mp[arr[i]]++;
+        // }
+
+        // for(auto i:mp){
+        //     for(auto j:mp){
+        //         if (i.second==j.second && i.first!=j.first){
+        //             flag=false;
+        //         }
+        //     }
+        // }
+        // return flag;
     }
 };
